@@ -37,7 +37,10 @@ int print_dir(char *dirname, int max_lvls, int cur_lvl) {
             printf("%s\n", dir->d_name);
             ret = print_dir(strcat(next, dir->d_name), max_lvls, cur_lvl+1);
             memset(next+strlen(dirname)+1, 0, sizeof(next)-strlen(dirname)-1);
-            if (ret) return -1;
+            if (ret) {
+                closedir(dirp);
+                return -1;
+            }
         }
     }
 
@@ -47,12 +50,12 @@ int print_dir(char *dirname, int max_lvls, int cur_lvl) {
         return -1;
     }
 
+    closedir(dirp);
     return 0;
 }
 
 int main(int argc, char **argv) {
     char *dirname = ".";
-    DIR *dirp = NULL;
     struct dirent *dir = NULL;
 
     if (argc == 2) dirname = argv[1];
