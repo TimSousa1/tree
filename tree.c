@@ -91,7 +91,6 @@ int main(int argc, char **argv) {
             break;
     }
 
-    printf("%d", optind);
     if (optind < argc) dirname = argv[optind];
 
     print_dir(dirname, max_lvls, 0);
